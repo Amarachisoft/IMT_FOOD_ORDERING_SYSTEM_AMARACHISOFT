@@ -1,0 +1,1 @@
+<?php include 'db_connect.php'; $rows=$conn->query('SELECT f.food_name, IFNULL(SUM(o.quantity),0) as sold FROM foods f LEFT JOIN orders o ON f.id=o.food_id GROUP BY f.id')->fetch_all(MYSQLI_ASSOC); $labels=[]; $values=[]; foreach($rows as $r){ $labels[]=$r['food_name']; $values[]=(int)$r['sold']; } echo json_encode(['labels'=>$labels,'values'=>$values]); ?>

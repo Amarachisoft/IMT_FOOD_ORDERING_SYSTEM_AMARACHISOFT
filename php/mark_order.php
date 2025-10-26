@@ -1,0 +1,1 @@
+<?php include 'db_connect.php'; if ($_SERVER['REQUEST_METHOD']==='POST'){ $id=intval($_POST['order_id']); $status=$conn->real_escape_string($_POST['status']); $conn->query("UPDATE orders SET order_status='{$status}' WHERE id={$id}"); } header('Location: ../admin/view_orders.php'); exit; ?>

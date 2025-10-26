@@ -1,0 +1,1 @@
+<?php include 'db_connect.php'; $res=$conn->query('SELECT * FROM foods ORDER BY id DESC'); $out=[]; while($r=$res->fetch_assoc()) $out[]=$r; echo json_encode($out); ?>
